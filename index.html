@@ -1,0 +1,2217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر المواد الغذائية والمشروبات</title>
+
+  <style>
+    :root{
+      --green:#127a3a;
+      --green-dark:#075c2a;
+      --green-soft:#e9f8ef;
+      --orange:#ff8a00;
+      --orange-dark:#e87500;
+      --white:#ffffff;
+      --gray:#f5f7f6;
+      --text:#17231c;
+      --muted:#6d7a72;
+      --border:#dde7df;
+      --danger:#d93025;
+      --shadow:0 16px 35px rgba(0,0,0,.10);
+      --radius:22px;
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+      font-family:Tahoma, Arial, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(180deg,#f7fff9 0%,#ffffff 40%,#f6f8f7 100%);
+      color:var(--text);
+      min-height:100vh;
+    }
+
+    button,input,select,textarea{
+      font-family:inherit;
+    }
+
+    button{
+      cursor:pointer;
+      border:none;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    .container{
+      width:min(1200px,94%);
+      margin:auto;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(255,255,255,.95);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:15px;
+      padding:14px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .logo{
+      width:48px;
+      height:48px;
+      border-radius:16px;
+      background:linear-gradient(135deg,var(--green),var(--orange));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-size:24px;
+      box-shadow:0 10px 22px rgba(18,122,58,.25);
+    }
+
+    .brand h1{
+      font-size:20px;
+      color:var(--green-dark);
+      line-height:1.4;
+    }
+
+    .brand span{
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .nav-actions{
+      display:flex;
+      gap:9px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      border-radius:14px;
+      padding:11px 14px;
+      font-weight:700;
+      transition:.2s;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:7px;
+      white-space:nowrap;
+    }
+
+    .btn:hover{
+      transform:translateY(-1px);
+    }
+
+    .btn-primary{
+      background:var(--green);
+      color:#fff;
+      box-shadow:0 10px 18px rgba(18,122,58,.22);
+    }
+
+    .btn-primary:hover{
+      background:var(--green-dark);
+    }
+
+    .btn-orange{
+      background:var(--orange);
+      color:#fff;
+      box-shadow:0 10px 18px rgba(255,138,0,.22);
+    }
+
+    .btn-orange:hover{
+      background:var(--orange-dark);
+    }
+
+    .btn-light{
+      background:#eef7f1;
+      color:var(--green-dark);
+      border:1px solid #d8eadf;
+    }
+
+    .btn-danger{
+      background:#ffecec;
+      color:var(--danger);
+      border:1px solid #ffd2cf;
+    }
+
+    .cart-btn{
+      position:relative;
+    }
+
+    .cart-count{
+      min-width:22px;
+      height:22px;
+      border-radius:999px;
+      background:#ff3b30;
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:12px;
+      position:absolute;
+      top:-8px;
+      left:-8px;
+      border:2px solid #fff;
+    }
+
+    .hero{
+      padding:28px 0 22px;
+    }
+
+    .hero-card{
+      background:
+        radial-gradient(circle at 20% 20%,rgba(255,138,0,.22),transparent 28%),
+        radial-gradient(circle at 85% 25%,rgba(18,122,58,.18),transparent 34%),
+        linear-gradient(135deg,#0f7839,#093d21);
+      color:white;
+      border-radius:32px;
+      min-height:330px;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:20px;
+      position:relative;
+      box-shadow:var(--shadow);
+    }
+
+    .hero-content{
+      padding:42px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:16px;
+      position:relative;
+      z-index:2;
+    }
+
+    .badge{
+      width:max-content;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.25);
+      padding:9px 14px;
+      border-radius:999px;
+      font-size:14px;
+    }
+
+    .hero h2{
+      font-size:42px;
+      line-height:1.25;
+    }
+
+    .hero p{
+      color:#e9fff1;
+      font-size:16px;
+      line-height:1.9;
+      max-width:620px;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:5px;
+    }
+
+    .hero-visual{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:25px;
+    }
+
+    .grocery-basket{
+      width:300px;
+      min-height:250px;
+      border-radius:32px;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.25);
+      box-shadow:inset 0 0 35px rgba(255,255,255,.08);
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:13px;
+      padding:24px;
+      transform:rotate(-3deg);
+    }
+
+    .grocery-item{
+      border-radius:20px;
+      background:#fff;
+      color:var(--green-dark);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:34px;
+      min-height:62px;
+      box-shadow:0 10px 20px rgba(0,0,0,.12);
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+      margin:18px 0 26px;
+    }
+
+    .stat{
+      background:white;
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:18px;
+      box-shadow:0 10px 24px rgba(0,0,0,.05);
+    }
+
+    .stat strong{
+      color:var(--green);
+      font-size:24px;
+      display:block;
+      margin-bottom:4px;
+    }
+
+    .stat span{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .toolbar{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:14px;
+      align-items:center;
+      margin-bottom:16px;
+    }
+
+    .search-box{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      background:white;
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:10px 14px;
+      box-shadow:0 8px 18px rgba(0,0,0,.05);
+    }
+
+    .search-box input{
+      border:0;
+      outline:0;
+      width:100%;
+      font-size:15px;
+      background:transparent;
+      padding:6px;
+    }
+
+    .section-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin:25px 0 14px;
+    }
+
+    .section-title h3{
+      font-size:25px;
+      color:var(--green-dark);
+    }
+
+    .section-title p{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .categories{
+      display:flex;
+      gap:10px;
+      overflow-x:auto;
+      padding:6px 0 16px;
+      scrollbar-width:thin;
+    }
+
+    .cat-btn{
+      padding:11px 15px;
+      border-radius:999px;
+      background:white;
+      border:1px solid var(--border);
+      color:var(--green-dark);
+      font-weight:700;
+      white-space:nowrap;
+      transition:.2s;
+    }
+
+    .cat-btn.active,
+    .cat-btn:hover{
+      background:var(--green);
+      color:#fff;
+      border-color:var(--green);
+    }
+
+    .products-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:17px;
+      padding-bottom:40px;
+    }
+
+    .product-card{
+      background:white;
+      border:1px solid var(--border);
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 12px 26px rgba(0,0,0,.06);
+      transition:.22s;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .product-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 18px 34px rgba(0,0,0,.10);
+    }
+
+    .product-img{
+      height:180px;
+      background:linear-gradient(135deg,#eaf8ef,#fff4e6);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .product-img img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .product-category{
+      position:absolute;
+      top:12px;
+      right:12px;
+      background:rgba(255,255,255,.93);
+      color:var(--green-dark);
+      padding:7px 11px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      border:1px solid rgba(18,122,58,.14);
+    }
+
+    .product-body{
+      padding:15px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      flex:1;
+    }
+
+    .product-name{
+      font-size:17px;
+      color:#15231b;
+      line-height:1.45;
+    }
+
+    .product-desc{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.6;
+      min-height:40px;
+    }
+
+    .product-meta{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:center;
+      margin-top:auto;
+    }
+
+    .price{
+      color:var(--orange-dark);
+      font-size:20px;
+      font-weight:900;
+    }
+
+    .stock{
+      font-size:12px;
+      background:var(--green-soft);
+      color:var(--green-dark);
+      padding:7px 9px;
+      border-radius:999px;
+      font-weight:700;
+    }
+
+    .product-card .btn{
+      width:100%;
+      margin-top:5px;
+    }
+
+    .empty{
+      grid-column:1/-1;
+      background:#fff;
+      border:1px dashed var(--border);
+      border-radius:22px;
+      padding:35px;
+      text-align:center;
+      color:var(--muted);
+    }
+
+    .drawer-bg,
+    .modal-bg{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.45);
+      z-index:100;
+      display:none;
+      align-items:stretch;
+      justify-content:flex-start;
+    }
+
+    .drawer-bg.show,
+    .modal-bg.show{
+      display:flex;
+    }
+
+    .cart-drawer{
+      width:min(440px,92vw);
+      background:white;
+      height:100%;
+      margin-right:auto;
+      padding:18px;
+      overflow:auto;
+      box-shadow:-18px 0 35px rgba(0,0,0,.18);
+      animation:slideIn .25s ease;
+    }
+
+    @keyframes slideIn{
+      from{transform:translateX(-100%);opacity:.5}
+      to{transform:translateX(0);opacity:1}
+    }
+
+    .drawer-head,
+    .modal-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      padding-bottom:14px;
+      border-bottom:1px solid var(--border);
+      margin-bottom:14px;
+    }
+
+    .close{
+      width:40px;
+      height:40px;
+      border-radius:14px;
+      background:#f2f4f3;
+      font-size:20px;
+      color:#333;
+    }
+
+    .cart-items{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .cart-item{
+      display:grid;
+      grid-template-columns:74px 1fr;
+      gap:12px;
+      background:#fafcfb;
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:10px;
+    }
+
+    .cart-item img{
+      width:74px;
+      height:74px;
+      border-radius:15px;
+      object-fit:cover;
+      background:#eef7f1;
+    }
+
+    .cart-info h4{
+      font-size:15px;
+      margin-bottom:5px;
+    }
+
+    .cart-info p{
+      color:var(--orange-dark);
+      font-weight:800;
+      margin-bottom:8px;
+    }
+
+    .qty-row{
+      display:flex;
+      align-items:center;
+      gap:7px;
+      flex-wrap:wrap;
+    }
+
+    .qty-btn{
+      width:32px;
+      height:32px;
+      border-radius:10px;
+      background:#edf7f1;
+      color:var(--green-dark);
+      font-weight:900;
+    }
+
+    .remove-btn{
+      padding:8px 10px;
+      border-radius:10px;
+      background:#fff0f0;
+      color:var(--danger);
+      font-weight:700;
+      margin-right:auto;
+    }
+
+    .summary-box{
+      background:linear-gradient(135deg,#f0fbf4,#fff7ec);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:15px;
+      margin-top:15px;
+    }
+
+    .summary-line{
+      display:flex;
+      justify-content:space-between;
+      padding:8px 0;
+      border-bottom:1px dashed #d7e5db;
+    }
+
+    .summary-line:last-child{
+      border-bottom:0;
+      font-weight:900;
+      font-size:18px;
+      color:var(--green-dark);
+    }
+
+    .customer-phone{
+      margin-top:12px;
+      display:flex;
+      flex-direction:column;
+      gap:7px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:7px;
+      margin-bottom:12px;
+    }
+
+    label{
+      font-size:13px;
+      font-weight:700;
+      color:var(--green-dark);
+    }
+
+    input,select,textarea{
+      width:100%;
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+      outline:none;
+      background:#fff;
+      color:#17231c;
+      font-size:14px;
+    }
+
+    textarea{
+      min-height:90px;
+      resize:vertical;
+    }
+
+    input:focus,select:focus,textarea:focus{
+      border-color:var(--green);
+      box-shadow:0 0 0 4px rgba(18,122,58,.08);
+    }
+
+    .cart-actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .invoice-box{
+      background:white;
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:18px;
+      margin-top:16px;
+      display:none;
+    }
+
+    .invoice-box.show{
+      display:block;
+    }
+
+    .invoice-header{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      border-bottom:2px solid var(--green);
+      padding-bottom:12px;
+      margin-bottom:12px;
+    }
+
+    .invoice-header h3{
+      color:var(--green-dark);
+      margin-bottom:4px;
+    }
+
+    .invoice-table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:12px;
+      font-size:13px;
+    }
+
+    .invoice-table th,
+    .invoice-table td{
+      border:1px solid #dce7df;
+      padding:10px;
+      text-align:center;
+    }
+
+    .invoice-table th{
+      background:var(--green);
+      color:white;
+    }
+
+    .modal-bg{
+      justify-content:center;
+      align-items:center;
+      padding:16px;
+    }
+
+    .modal{
+      width:min(1050px,96vw);
+      max-height:92vh;
+      overflow:auto;
+      background:white;
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      padding:18px;
+      animation:pop .18s ease;
+    }
+
+    @keyframes pop{
+      from{transform:scale(.96);opacity:.4}
+      to{transform:scale(1);opacity:1}
+    }
+
+    .admin-login{
+      width:min(460px,96vw);
+    }
+
+    .admin-grid{
+      display:grid;
+      grid-template-columns:360px 1fr;
+      gap:18px;
+    }
+
+    .panel{
+      background:#fbfdfc;
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:16px;
+    }
+
+    .panel h3{
+      margin-bottom:12px;
+      color:var(--green-dark);
+    }
+
+    .admin-products{
+      overflow:auto;
+    }
+
+    .admin-table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:640px;
+      font-size:13px;
+    }
+
+    .admin-table th,
+    .admin-table td{
+      border-bottom:1px solid var(--border);
+      padding:10px;
+      text-align:right;
+      vertical-align:middle;
+    }
+
+    .admin-table th{
+      background:#eef8f2;
+      color:var(--green-dark);
+    }
+
+    .admin-table img{
+      width:54px;
+      height:54px;
+      object-fit:cover;
+      border-radius:12px;
+    }
+
+    .table-actions{
+      display:flex;
+      gap:6px;
+      flex-wrap:wrap;
+    }
+
+    .small-btn{
+      padding:8px 10px;
+      border-radius:10px;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .categories-admin{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .cat-chip{
+      background:#eef8f2;
+      border:1px solid #d7eadf;
+      color:var(--green-dark);
+      padding:8px 10px;
+      border-radius:999px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .cat-chip button{
+      background:#fff;
+      color:var(--danger);
+      width:24px;
+      height:24px;
+      border-radius:50%;
+      font-weight:900;
+    }
+
+    .toast{
+      position:fixed;
+      bottom:20px;
+      right:50%;
+      transform:translateX(50%);
+      background:#132117;
+      color:white;
+      padding:12px 16px;
+      border-radius:999px;
+      z-index:300;
+      box-shadow:0 12px 26px rgba(0,0,0,.22);
+      display:none;
+      font-weight:700;
+      text-align:center;
+    }
+
+    .toast.show{
+      display:block;
+    }
+
+    .footer{
+      background:#0c3f21;
+      color:white;
+      padding:28px 0;
+      margin-top:20px;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1.4fr 1fr 1fr;
+      gap:20px;
+    }
+
+    .footer h3,
+    .footer h4{
+      margin-bottom:10px;
+    }
+
+    .footer p{
+      color:#daf3e3;
+      line-height:1.8;
+      font-size:14px;
+    }
+
+    .footer a{
+      color:white;
+      text-decoration:none;
+    }
+
+    @media(max-width:950px){
+      .hero-card{
+        grid-template-columns:1fr;
+      }
+
+      .hero h2{
+        font-size:32px;
+      }
+
+      .hero-content{
+        padding:30px;
+      }
+
+      .products-grid{
+        grid-template-columns:repeat(3,1fr);
+      }
+
+      .stats{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .admin-grid{
+        grid-template-columns:1fr;
+      }
+
+      .toolbar{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:650px){
+      .nav{
+        align-items:flex-start;
+        flex-direction:column;
+      }
+
+      .nav-actions{
+        width:100%;
+        display:grid;
+        grid-template-columns:1fr 1fr;
+      }
+
+      .nav-actions .btn{
+        width:100%;
+      }
+
+      .brand h1{
+        font-size:17px;
+      }
+
+      .hero{
+        padding-top:15px;
+      }
+
+      .hero-card{
+        border-radius:24px;
+        min-height:auto;
+      }
+
+      .hero-content{
+        padding:24px;
+      }
+
+      .hero h2{
+        font-size:27px;
+      }
+
+      .hero p{
+        font-size:14px;
+      }
+
+      .grocery-basket{
+        width:250px;
+        min-height:210px;
+        padding:18px;
+      }
+
+      .grocery-item{
+        font-size:28px;
+        min-height:52px;
+      }
+
+      .stats{
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+      }
+
+      .stat{
+        padding:14px;
+      }
+
+      .section-title{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .products-grid{
+        grid-template-columns:1fr 1fr;
+        gap:12px;
+      }
+
+      .product-img{
+        height:135px;
+      }
+
+      .product-body{
+        padding:12px;
+      }
+
+      .product-name{
+        font-size:14px;
+      }
+
+      .product-desc{
+        display:none;
+      }
+
+      .price{
+        font-size:16px;
+      }
+
+      .stock{
+        font-size:11px;
+        padding:6px 7px;
+      }
+
+      .cart-actions{
+        grid-template-columns:1fr;
+      }
+
+      .footer-grid{
+        grid-template-columns:1fr;
+      }
+
+      .modal{
+        border-radius:20px;
+        padding:14px;
+      }
+    }
+
+    @media(max-width:390px){
+      .products-grid{
+        grid-template-columns:1fr;
+      }
+
+      .stats{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media print{
+      body *{
+        visibility:hidden !important;
+      }
+
+      #invoiceBox,
+      #invoiceBox *{
+        visibility:visible !important;
+      }
+
+      #invoiceBox{
+        position:absolute;
+        top:0;
+        right:0;
+        left:0;
+        display:block !important;
+        border:none;
+        box-shadow:none;
+        width:100%;
+      }
+
+      .no-print{
+        display:none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">🛒</div>
+        <div>
+          <h1>متجر المواد الغذائية والمشروبات</h1>
+          <span>تسوق سريع • منتجات متنوعة • فاتورة عبر واتساب</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-light" onclick="scrollToProducts()">المنتجات</button>
+        <button class="btn btn-orange cart-btn" onclick="openCart()">
+          🧺 السلة
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="btn btn-primary" onclick="openAdmin()">⚙️ لوحة التحكم</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-content">
+            <div class="badge">توصيل سريع وطلب مباشر عبر واتساب</div>
+            <h2>كل احتياجات البيت من غذاء ومشروبات في مكان واحد</h2>
+            <p>
+              اختر المنتجات، أضفها إلى السلة، احصل على فاتورة جميلة، ثم أرسلها مباشرة إلى رقم واتساب الزبون.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-orange" onclick="scrollToProducts()">تسوق الآن</button>
+              <button class="btn btn-light" onclick="openCart()">عرض السلة</button>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="grocery-basket">
+              <div class="grocery-item">🥛</div>
+              <div class="grocery-item">🍎</div>
+              <div class="grocery-item">🥫</div>
+              <div class="grocery-item">🍞</div>
+              <div class="grocery-item">🧃</div>
+              <div class="grocery-item">🍫</div>
+              <div class="grocery-item">🧼</div>
+              <div class="grocery-item">💧</div>
+              <div class="grocery-item">🍚</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <strong id="statProducts">0</strong>
+            <span>منتج متوفر</span>
+          </div>
+          <div class="stat">
+            <strong id="statCategories">0</strong>
+            <span>قسم داخل المتجر</span>
+          </div>
+          <div class="stat">
+            <strong>37929637</strong>
+            <span>واتساب المتجر</span>
+          </div>
+          <div class="stat">
+            <strong>24/7</strong>
+            <span>طلب سريع من الهاتف</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="productsSection">
+      <div class="section-title">
+        <div>
+          <h3>المنتجات والأقسام</h3>
+          <p>ابحث أو اختر القسم المناسب لعرض المنتجات.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span>🔎</span>
+          <input id="searchInput" type="search" placeholder="ابحث عن منتج مثل: عصير، ماء، أرز..." oninput="renderProducts()" />
+        </div>
+        <button class="btn btn-light" onclick="resetFilters()">إظهار الكل</button>
+      </div>
+
+      <div class="categories" id="categoriesBar"></div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>متجر المواد الغذائية والمشروبات</h3>
+        <p>
+          متجر بسيط وسريع لإدارة المنتجات والسلة والفواتير. يعمل من ملف واحد ويحفظ المنتجات داخل المتصفح.
+        </p>
+      </div>
+      <div>
+        <h4>الأقسام</h4>
+        <p>غذاء، مشروبات، عصائر، مياه، معلبات، حلويات، تنظيف، عروض.</p>
+      </div>
+      <div>
+        <h4>التواصل</h4>
+        <p>واتساب المتجر: <a href="https://wa.me/37929637" target="_blank">37929637</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- سلة المشتريات -->
+  <div class="drawer-bg" id="cartDrawerBg" onclick="closeCartOnBg(event)">
+    <aside class="cart-drawer">
+      <div class="drawer-head">
+        <h2>🧺 سلة المشتريات</h2>
+        <button class="close" onclick="closeCart()">×</button>
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="summary-box">
+        <div class="summary-line">
+          <span>عدد الأنواع</span>
+          <strong id="summaryItems">0</strong>
+        </div>
+        <div class="summary-line">
+          <span>إجمالي الكمية</span>
+          <strong id="summaryQty">0</strong>
+        </div>
+        <div class="summary-line">
+          <span>الإجمالي</span>
+          <strong id="summaryTotal">0 MRU</strong>
+        </div>
+      </div>
+
+      <div class="customer-phone">
+        <label for="customerPhone">رقم واتساب الزبون</label>
+        <input id="customerPhone" type="tel" placeholder="أدخل رقم واتساب الزبون" />
+      </div>
+
+      <div class="cart-actions no-print">
+        <button class="btn btn-primary" onclick="generateInvoice()">إنشاء الفاتورة</button>
+        <button class="btn btn-orange" onclick="sendInvoiceWhatsApp()">إرسال واتساب</button>
+        <button class="btn btn-light" onclick="printInvoice()">طباعة الفاتورة</button>
+        <button class="btn btn-danger" onclick="clearCart()">تفريغ السلة</button>
+      </div>
+
+      <div class="invoice-box" id="invoiceBox"></div>
+    </aside>
+  </div>
+
+  <!-- تسجيل دخول المدير -->
+  <div class="modal-bg" id="loginModalBg">
+    <div class="modal admin-login">
+      <div class="modal-head">
+        <h2 id="loginTitle">دخول المدير</h2>
+        <button class="close" onclick="closeLogin()">×</button>
+      </div>
+
+      <div id="setupNotice" style="display:none;background:#fff7e8;border:1px solid #ffdca8;border-radius:16px;padding:12px;margin-bottom:12px;color:#7a4300;line-height:1.8;">
+        هذه أول مرة تفتح فيها لوحة التحكم. أنشئ إيميل وكود المدير الخاص بك.
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label>إيميل المدير</label>
+          <input id="adminEmail" type="email" autocomplete="off" required />
+        </div>
+
+        <div class="field">
+          <label>كود المدير</label>
+          <input id="adminPassword" type="password" autocomplete="new-password" required />
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;" type="submit" id="loginBtn">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- لوحة التحكم -->
+  <div class="modal-bg" id="adminModalBg">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>⚙️ لوحة تحكم المدير</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-light" onclick="resetProductForm()">منتج جديد</button>
+          <button class="btn btn-danger" onclick="logoutAdmin()">خروج</button>
+          <button class="close" onclick="closeAdminPanel()">×</button>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <div class="panel">
+          <h3 id="productFormTitle">إضافة منتج جديد</h3>
+
+          <form id="productForm">
+            <input type="hidden" id="editProductId" />
+
+            <div class="field">
+              <label>اسم المنتج</label>
+              <input id="productName" type="text" required />
+            </div>
+
+            <div class="field">
+              <label>القسم</label>
+              <select id="productCategory" required></select>
+            </div>
+
+            <div class="field">
+              <label>السعر MRU</label>
+              <input id="productPrice" type="number" min="0" step="1" required />
+            </div>
+
+            <div class="field">
+              <label>الكمية المتوفرة</label>
+              <input id="productStock" type="number" min="0" step="1" required />
+            </div>
+
+            <div class="field">
+              <label>رابط صورة المنتج</label>
+              <input id="productImageUrl" type="url" placeholder="يمكن تركه فارغًا عند رفع صورة" />
+            </div>
+
+            <div class="field">
+              <label>أو ارفع صورة من جهازك</label>
+              <input id="productImageFile" type="file" accept="image/*" />
+            </div>
+
+            <div class="field">
+              <label>وصف المنتج</label>
+              <textarea id="productDesc"></textarea>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;" type="submit">حفظ المنتج</button>
+          </form>
+
+          <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;">
+
+          <h3>إدارة الأقسام</h3>
+
+          <div class="field">
+            <label>اسم القسم الجديد</label>
+            <input id="newCategoryName" type="text" />
+          </div>
+
+          <button class="btn btn-orange" style="width:100%;" onclick="addCategory()">إضافة قسم</button>
+
+          <div class="categories-admin" id="adminCategories"></div>
+        </div>
+
+        <div class="panel admin-products">
+          <h3>قائمة المنتجات</h3>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>الصورة</th>
+                <th>الاسم</th>
+                <th>القسم</th>
+                <th>السعر</th>
+                <th>الكمية</th>
+                <th>تحكم</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORE_WHATSAPP = "37929637";
+
+    const STORAGE_PRODUCTS = "food_store_products_v1";
+    const STORAGE_CATEGORIES = "food_store_categories_v1";
+    const STORAGE_CART = "food_store_cart_v1";
+    const STORAGE_ADMIN = "food_store_admin_v1";
+    const STORAGE_ADMIN_SESSION = "food_store_admin_session_v1";
+
+    let products = [];
+    let categories = [];
+    let cart = [];
+    let activeCategory = "all";
+
+    const defaultCategories = [
+      "المواد الغذائية",
+      "المشروبات",
+      "العصائر",
+      "المياه",
+      "المعلبات",
+      "الحلويات",
+      "منتجات الأطفال",
+      "منتجات التنظيف",
+      "العروض والتخفيضات"
+    ];
+
+    const defaultProducts = [
+      {
+        id: uid(),
+        name: "أرز فاخر 5 كغ",
+        category: "المواد الغذائية",
+        price: 450,
+        stock: 30,
+        desc: "أرز عالي الجودة مناسب للطبخ اليومي والعائلي.",
+        image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: uid(),
+        name: "زيت طبخ 1 لتر",
+        category: "المواد الغذائية",
+        price: 180,
+        stock: 45,
+        desc: "زيت طبخ نقي مناسب للقلي والطبخ.",
+        image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: uid(),
+        name: "مكرونة عائلية",
+        category: "المواد الغذائية",
+        price: 95,
+        stock: 60,
+        desc: "مكرونة سريعة التحضير بجودة ممتازة.",
+        image: "https://images.unsplash.com/photo-1551462147-ff29053bfc14?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: uid(),
+        name: "مشروب غازي",
+        category: "المشروبات",
+        price: 35,
+        stock: 120,
+        desc: "مشروب بارد ومنعش مناسب لكل الأوقات.",
+        image: "https://images.unsplash.com/photo-1581006852262-e4307cf6283a?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: uid(),
+        name: "عصير برتقال طبيعي",
+        category: "العصائر",
+        price: 60,
+        stock: 80,
+        desc: "عصير غني ومنعش بطعم البرتقال.",
+        image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: uid(),
+        name: "مياه معدنية 1.5 لتر",
+        category: "المياه",
+        price: 25,
+        stock: 150,
+        desc: "مياه صحية ومنعشة للشرب اليومي.",
+        image: "https://images.unsplash.com/photo-1564419320461-6870880221ad?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: uid(),
+        name: "تونة معلبة",
+        category: "المعلبات",
+        price: 85,
+        stock: 55,
+        desc: "تونة جاهزة للأكل ومناسبة للوجبات السريعة.",
+        image: "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: uid(),
+        name: "شوكولاتة فاخرة",
+        category: "الحلويات",
+        price: 70,
+        stock: 70,
+        desc: "شوكولاتة لذيذة للأطفال والكبار.",
+        image: "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: uid(),
+        name: "بسكويت عائلي",
+        category: "الحلويات",
+        price: 55,
+        stock: 95,
+        desc: "بسكويت مقرمش مناسب مع الشاي والقهوة.",
+        image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: uid(),
+        name: "حليب أطفال",
+        category: "منتجات الأطفال",
+        price: 520,
+        stock: 20,
+        desc: "منتج خاص بالأطفال حسب الحاجة.",
+        image: "https://images.unsplash.com/photo-1584473457409-ae5c91d7d8a1?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: uid(),
+        name: "مناديل أطفال",
+        category: "منتجات الأطفال",
+        price: 110,
+        stock: 40,
+        desc: "مناديل ناعمة ومناسبة للاستخدام اليومي.",
+        image: "https://images.unsplash.com/photo-1583947581924-860bda6a26df?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: uid(),
+        name: "سائل تنظيف أرضيات",
+        category: "منتجات التنظيف",
+        price: 135,
+        stock: 38,
+        desc: "رائحة جميلة وتنظيف قوي للمنزل.",
+        image: "https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: uid(),
+        name: "عرض عائلي غذائي",
+        category: "العروض والتخفيضات",
+        price: 999,
+        stock: 12,
+        desc: "عرض خاص يحتوي على عدة منتجات أساسية.",
+        image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    function uid(){
+      return "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2,9);
+    }
+
+    function money(value){
+      return Number(value || 0).toLocaleString("ar") + " MRU";
+    }
+
+    function saveAll(){
+      localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+      localStorage.setItem(STORAGE_CATEGORIES, JSON.stringify(categories));
+      localStorage.setItem(STORAGE_CART, JSON.stringify(cart));
+    }
+
+    function loadAll(){
+      const savedProducts = localStorage.getItem(STORAGE_PRODUCTS);
+      const savedCategories = localStorage.getItem(STORAGE_CATEGORIES);
+      const savedCart = localStorage.getItem(STORAGE_CART);
+
+      if(savedProducts){
+        products = JSON.parse(savedProducts);
+      }else{
+        products = defaultProducts;
+        localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+      }
+
+      if(savedCategories){
+        categories = JSON.parse(savedCategories);
+      }else{
+        categories = defaultCategories;
+        localStorage.setItem(STORAGE_CATEGORIES, JSON.stringify(categories));
+      }
+
+      if(savedCart){
+        cart = JSON.parse(savedCart);
+      }else{
+        cart = [];
+      }
+    }
+
+    function toast(message){
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function fallbackImage(){
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="900" height="650">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#e9f8ef"/>
+              <stop offset="100%" stop-color="#fff4e6"/>
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#g)"/>
+          <circle cx="450" cy="250" r="90" fill="#127a3a" opacity="0.14"/>
+          <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" font-size="90">🛒</text>
+          <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" font-size="34" fill="#075c2a" font-family="Arial">صورة المنتج</text>
+        </svg>
+      `);
+    }
+
+    function renderCategories(){
+      const bar = document.getElementById("categoriesBar");
+      bar.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.className = "cat-btn" + (activeCategory === "all" ? " active" : "");
+      allBtn.textContent = "كل المنتجات";
+      allBtn.onclick = () => {
+        activeCategory = "all";
+        renderCategories();
+        renderProducts();
+      };
+      bar.appendChild(allBtn);
+
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "cat-btn" + (activeCategory === cat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderCategories();
+          renderProducts();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderProducts(){
+      const grid = document.getElementById("productsGrid");
+      const search = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      let filtered = products.filter(p => {
+        const matchCat = activeCategory === "all" || p.category === activeCategory;
+        const matchSearch =
+          p.name.toLowerCase().includes(search) ||
+          p.category.toLowerCase().includes(search) ||
+          (p.desc || "").toLowerCase().includes(search);
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = "";
+
+      if(filtered.length === 0){
+        grid.innerHTML = `<div class="empty">لا توجد منتجات مطابقة للبحث أو القسم المختار.</div>`;
+        return;
+      }
+
+      filtered.forEach(product => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="product-img">
+            <img src="${escapeAttr(product.image || fallbackImage())}" alt="${escapeAttr(product.name)}" onerror="this.onerror=null;this.src='${fallbackImage()}'">
+            <span class="product-category">${escapeHtml(product.category)}</span>
+          </div>
+          <div class="product-body">
+            <h4 class="product-name">${escapeHtml(product.name)}</h4>
+            <p class="product-desc">${escapeHtml(product.desc || "منتج متوفر داخل المتجر.")}</p>
+            <div class="product-meta">
+              <span class="price">${money(product.price)}</span>
+              <span class="stock">الكمية: ${Number(product.stock || 0)}</span>
+            </div>
+            <button class="btn btn-primary" onclick="addToCart('${product.id}')">إضافة للسلة</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function updateStats(){
+      document.getElementById("statProducts").textContent = products.length;
+      document.getElementById("statCategories").textContent = categories.length;
+    }
+
+    function resetFilters(){
+      activeCategory = "all";
+      document.getElementById("searchInput").value = "";
+      renderCategories();
+      renderProducts();
+    }
+
+    function scrollToProducts(){
+      document.getElementById("productsSection").scrollIntoView({behavior:"smooth"});
+    }
+
+    function addToCart(productId){
+      const product = products.find(p => p.id === productId);
+      if(!product) return;
+
+      if(Number(product.stock) <= 0){
+        toast("هذا المنتج غير متوفر حاليًا");
+        return;
+      }
+
+      const item = cart.find(i => i.id === productId);
+      const currentQty = item ? item.qty : 0;
+
+      if(currentQty >= Number(product.stock)){
+        toast("لا يمكن إضافة كمية أكبر من المتوفر");
+        return;
+      }
+
+      if(item){
+        item.qty += 1;
+      }else{
+        cart.push({id:productId, qty:1});
+      }
+
+      saveAll();
+      renderCart();
+      toast("تمت إضافة المنتج إلى السلة");
+    }
+
+    function openCart(){
+      document.getElementById("cartDrawerBg").classList.add("show");
+      renderCart();
+    }
+
+    function closeCart(){
+      document.getElementById("cartDrawerBg").classList.remove("show");
+    }
+
+    function closeCartOnBg(event){
+      if(event.target.id === "cartDrawerBg"){
+        closeCart();
+      }
+    }
+
+    function cartTotals(){
+      let qty = 0;
+      let total = 0;
+
+      cart.forEach(item => {
+        const product = products.find(p => p.id === item.id);
+        if(product){
+          qty += item.qty;
+          total += Number(product.price) * item.qty;
+        }
+      });
+
+      return {
+        items: cart.length,
+        qty,
+        total
+      };
+    }
+
+    function renderCart(){
+      const wrap = document.getElementById("cartItems");
+      wrap.innerHTML = "";
+
+      if(cart.length === 0){
+        wrap.innerHTML = `<div class="empty">السلة فارغة الآن.</div>`;
+      }else{
+        cart.forEach(item => {
+          const product = products.find(p => p.id === item.id);
+          if(!product) return;
+
+          const div = document.createElement("div");
+          div.className = "cart-item";
+          div.innerHTML = `
+            <img src="${escapeAttr(product.image || fallbackImage())}" alt="${escapeAttr(product.name)}" onerror="this.onerror=null;this.src='${fallbackImage()}'">
+            <div class="cart-info">
+              <h4>${escapeHtml(product.name)}</h4>
+              <p>${money(product.price)} × ${item.qty}</p>
+              <div class="qty-row">
+                <button class="qty-btn" onclick="changeQty('${item.id}',1)">+</button>
+                <strong>${item.qty}</strong>
+                <button class="qty-btn" onclick="changeQty('${item.id}',-1)">−</button>
+                <button class="remove-btn" onclick="removeFromCart('${item.id}')">حذف</button>
+              </div>
+            </div>
+          `;
+          wrap.appendChild(div);
+        });
+      }
+
+      const totals = cartTotals();
+      document.getElementById("summaryItems").textContent = totals.items;
+      document.getElementById("summaryQty").textContent = totals.qty;
+      document.getElementById("summaryTotal").textContent = money(totals.total);
+      document.getElementById("cartCount").textContent = totals.qty;
+    }
+
+    function changeQty(productId, change){
+      const item = cart.find(i => i.id === productId);
+      const product = products.find(p => p.id === productId);
+      if(!item || !product) return;
+
+      const next = item.qty + change;
+
+      if(next <= 0){
+        removeFromCart(productId);
+        return;
+      }
+
+      if(next > Number(product.stock)){
+        toast("الكمية المطلوبة أكبر من المتوفر");
+        return;
+      }
+
+      item.qty = next;
+      saveAll();
+      renderCart();
+    }
+
+    function removeFromCart(productId){
+      cart = cart.filter(i => i.id !== productId);
+      saveAll();
+      renderCart();
+      generateInvoice(false);
+    }
+
+    function clearCart(){
+      if(cart.length === 0) return;
+      if(confirm("هل تريد تفريغ السلة؟")){
+        cart = [];
+        saveAll();
+        renderCart();
+        document.getElementById("invoiceBox").classList.remove("show");
+        toast("تم تفريغ السلة");
+      }
+    }
+
+    function generateInvoice(showMessage = true){
+      const invoice = document.getElementById("invoiceBox");
+
+      if(cart.length === 0){
+        invoice.classList.remove("show");
+        if(showMessage) toast("السلة فارغة");
+        return;
+      }
+
+      const customerPhone = document.getElementById("customerPhone").value.trim();
+      const now = new Date();
+      const invoiceNo = "INV-" + now.getFullYear() + "-" + String(now.getTime()).slice(-6);
+
+      let rows = "";
+      cart.forEach((item, index) => {
+        const product = products.find(p => p.id === item.id);
+        if(!product) return;
+        const lineTotal = Number(product.price) * item.qty;
+        rows += `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${escapeHtml(product.name)}</td>
+            <td>${money(product.price)}</td>
+            <td>${item.qty}</td>
+            <td>${money(lineTotal)}</td>
+          </tr>
+        `;
+      });
+
+      const totals = cartTotals();
+
+      invoice.innerHTML = `
+        <div class="invoice-header">
+          <div>
+            <h3>فاتورة شراء</h3>
+            <p>متجر المواد الغذائية والمشروبات</p>
+            <p>واتساب المتجر: ${STORE_WHATSAPP}</p>
+          </div>
+          <div style="text-align:left;">
+            <p><strong>رقم الفاتورة:</strong> ${invoiceNo}</p>
+            <p><strong>التاريخ:</strong> ${now.toLocaleDateString("ar")}</p>
+            <p><strong>الوقت:</strong> ${now.toLocaleTimeString("ar")}</p>
+          </div>
+        </div>
+
+        <p><strong>رقم واتساب الزبون:</strong> ${customerPhone ? escapeHtml(customerPhone) : "غير محدد"}</p>
+
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>المنتج</th>
+              <th>السعر</th>
+              <th>الكمية</th>
+              <th>الإجمالي</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3"><strong>عدد المنتجات</strong></td>
+              <td>${totals.qty}</td>
+              <td><strong>${money(totals.total)}</strong></td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <p style="margin-top:12px;line-height:1.8;color:#526157;">
+          شكراً لتسوقكم معنا. يرجى تأكيد الطلب عبر واتساب.
+        </p>
+      `;
+
+      invoice.classList.add("show");
+      if(showMessage) toast("تم إنشاء الفاتورة");
+    }
+
+    function invoiceText(){
+      if(cart.length === 0){
+        return "";
+      }
+
+      const customerPhone = document.getElementById("customerPhone").value.trim();
+      const totals = cartTotals();
+
+      let text = "فاتورة طلب من متجر المواد الغذائية والمشروبات%0A";
+      text += "واتساب المتجر: " + STORE_WHATSAPP + "%0A";
+      text += "رقم واتساب الزبون: " + (customerPhone || "غير محدد") + "%0A";
+      text += "------------------------%0A";
+
+      cart.forEach((item, index) => {
+        const product = products.find(p => p.id === item.id);
+        if(product){
+          text += (index + 1) + ". " + product.name + "%0A";
+          text += "السعر: " + product.price + " MRU%0A";
+          text += "الكمية: " + item.qty + "%0A";
+          text += "الإجمالي: " + (Number(product.price) * item.qty) + " MRU%0A";
+          text += "------------------------%0A";
+        }
+      });
+
+      text += "عدد المنتجات: " + totals.qty + "%0A";
+      text += "الإجمالي النهائي: " + totals.total + " MRU%0A";
+      text += "شكراً لكم.";
+
+      return text;
+    }
+
+    function sendInvoiceWhatsApp(){
+      if(cart.length === 0){
+        toast("السلة فارغة");
+        return;
+      }
+
+      generateInvoice(false);
+
+      const customerPhone = document.getElementById("customerPhone").value.replace(/\D/g,"").trim();
+
+      if(!customerPhone){
+        toast("أدخل رقم واتساب الزبون أولاً");
+        return;
+      }
+
+      const url = "https://wa.me/" + customerPhone + "?text=" + invoiceText();
+      window.open(url, "_blank");
+    }
+
+    function printInvoice(){
+      if(cart.length === 0){
+        toast("السلة فارغة");
+        return;
+      }
+      generateInvoice(false);
+      window.print();
+    }
+
+    function openAdmin(){
+      const session = localStorage.getItem(STORAGE_ADMIN_SESSION);
+      if(session === "active"){
+        openAdminPanel();
+        return;
+      }
+
+      const admin = getAdmin();
+      const isSetup = !!admin;
+
+      document.getElementById("loginTitle").textContent = isSetup ? "دخول المدير" : "إنشاء حساب المدير";
+      document.getElementById("loginBtn").textContent = isSetup ? "دخول" : "حفظ حساب المدير";
+      document.getElementById("setupNotice").style.display = isSetup ? "none" : "block";
+      document.getElementById("adminEmail").value = "";
+      document.getElementById("adminPassword").value = "";
+      document.getElementById("loginModalBg").classList.add("show");
+    }
+
+    function closeLogin(){
+      document.getElementById("loginModalBg").classList.remove("show");
+    }
+
+    function getAdmin(){
+      const raw = localStorage.getItem(STORAGE_ADMIN);
+      if(!raw) return null;
+      try{
+        return JSON.parse(raw);
+      }catch(e){
+        return null;
+      }
+    }
+
+    function simpleEncode(value){
+      return btoa(unescape(encodeURIComponent(value)));
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPassword").value.trim();
+
+      if(!email || !pass){
+        toast("أدخل الإيميل والكود");
+        return;
+      }
+
+      const admin = getAdmin();
+
+      if(!admin){
+        localStorage.setItem(STORAGE_ADMIN, JSON.stringify({
+          email: simpleEncode(email),
+          pass: simpleEncode(pass)
+        }));
+        localStorage.setItem(STORAGE_ADMIN_SESSION, "active");
+        closeLogin();
+        openAdminPanel();
+        toast("تم إنشاء حساب المدير");
+        return;
+      }
+
+      if(admin.email === simpleEncode(email) && admin.pass === simpleEncode(pass)){
+        localStorage.setItem(STORAGE_ADMIN_SESSION, "active");
+        closeLogin();
+        openAdminPanel();
+        toast("مرحباً بك في لوحة التحكم");
+      }else{
+        toast("الإيميل أو الكود غير صحيح");
+      }
+    });
+
+    function openAdminPanel(){
+      renderAdmin();
+      document.getElementById("adminModalBg").classList.add("show");
+    }
+
+    function closeAdminPanel(){
+      document.getElementById("adminModalBg").classList.remove("show");
+    }
+
+    function logoutAdmin(){
+      localStorage.removeItem(STORAGE_ADMIN_SESSION);
+      closeAdminPanel();
+      toast("تم تسجيل الخروج");
+    }
+
+    function renderAdmin(){
+      renderCategorySelect();
+      renderAdminCategories();
+      renderAdminProducts();
+      updateStats();
+    }
+
+    function renderCategorySelect(){
+      const select = document.getElementById("productCategory");
+      select.innerHTML = "";
+      categories.forEach(cat => {
+        const option = document.createElement("option");
+        option.value = cat;
+        option.textContent = cat;
+        select.appendChild(option);
+      });
+    }
+
+    function renderAdminCategories(){
+      const wrap = document.getElementById("adminCategories");
+      wrap.innerHTML = "";
+
+      categories.forEach(cat => {
+        const div = document.createElement("div");
+        div.className = "cat-chip";
+        div.innerHTML = `
+          <span>${escapeHtml(cat)}</span>
+          <button title="حذف القسم" onclick="deleteCategory('${escapeAttr(cat)}')">×</button>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    function renderAdminProducts(){
+      const tbody = document.getElementById("adminProductsTable");
+      tbody.innerHTML = "";
+
+      if(products.length === 0){
+        tbody.innerHTML = `<tr><td colspan="6">لا توجد منتجات.</td></tr>`;
+        return;
+      }
+
+      products.forEach(product => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><img src="${escapeAttr(product.image || fallbackImage())}" onerror="this.onerror=null;this.src='${fallbackImage()}'"></td>
+          <td>${escapeHtml(product.name)}</td>
+          <td>${escapeHtml(product.category)}</td>
+          <td>${money(product.price)}</td>
+          <td>${Number(product.stock || 0)}</td>
+          <td>
+            <div class="table-actions">
+              <button class="small-btn btn-light" onclick="editProduct('${product.id}')">تعديل</button>
+              <button class="small-btn btn-danger" onclick="deleteProduct('${product.id}')">حذف</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function addCategory(){
+      const input = document.getElementById("newCategoryName");
+      const name = input.value.trim();
+
+      if(!name){
+        toast("أدخل اسم القسم");
+        return;
+      }
+
+      if(categories.includes(name)){
+        toast("هذا القسم موجود بالفعل");
+        return;
+      }
+
+      categories.push(name);
+      input.value = "";
+      saveAll();
+      renderCategories();
+      renderAdmin();
+      updateStats();
+      toast("تمت إضافة القسم");
+    }
+
+    function deleteCategory(cat){
+      const count = products.filter(p => p.category === cat).length;
+
+      if(count > 0){
+        alert("لا يمكن حذف هذا القسم لأنه يحتوي على منتجات. احذف المنتجات أو غير قسمها أولاً.");
+        return;
+      }
+
+      if(confirm("هل تريد حذف قسم: " + cat + "؟")){
+        categories = categories.filter(c => c !== cat);
+        if(activeCategory === cat) activeCategory = "all";
+        saveAll();
+        renderCategories();
+        renderAdmin();
+        renderProducts();
+        updateStats();
+        toast("تم حذف القسم");
+      }
+    }
+
+    document.getElementById("productForm").addEventListener("submit", async function(e){
+      e.preventDefault();
+
+      const editId = document.getElementById("editProductId").value;
+      const name = document.getElementById("productName").value.trim();
+      const category = document.getElementById("productCategory").value;
+      const price = Number(document.getElementById("productPrice").value);
+      const stock = Number(document.getElementById("productStock").value);
+      const imageUrl = document.getElementById("productImageUrl").value.trim();
+      const imageFile = document.getElementById("productImageFile").files[0];
+      const desc = document.getElementById("productDesc").value.trim();
+
+      if(!name || !category || price < 0 || stock < 0){
+        toast("تأكد من تعبئة بيانات المنتج");
+        return;
+      }
+
+      let image = imageUrl;
+
+      if(imageFile){
+        image = await fileToDataUrl(imageFile);
+      }
+
+      if(editId){
+        const product = products.find(p => p.id === editId);
+        if(product){
+          product.name = name;
+          product.category = category;
+          product.price = price;
+          product.stock = stock;
+          product.desc = desc;
+          if(image){
+            product.image = image;
+          }
+        }
+        toast("تم تعديل المنتج");
+      }else{
+        products.unshift({
+          id: uid(),
+          name,
+          category,
+          price,
+          stock,
+          desc,
+          image: image || fallbackImage()
+        });
+        toast("تمت إضافة المنتج");
+      }
+
+      saveAll();
+      resetProductForm();
+      renderProducts();
+      renderCart();
+      renderAdmin();
+      updateStats();
+    });
+
+    function fileToDataUrl(file){
+      return new Promise((resolve,reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function editProduct(id){
+      const product = products.find(p => p.id === id);
+      if(!product) return;
+
+      document.getElementById("productFormTitle").textContent = "تعديل المنتج";
+      document.getElementById("editProductId").value = product.id;
+      document.getElementById("productName").value = product.name;
+      document.getElementById("productCategory").value = product.category;
+      document.getElementById("productPrice").value = product.price;
+      document.getElementById("productStock").value = product.stock;
+      document.getElementById("productImageUrl").value = product.image && product.image.startsWith("http") ? product.image : "";
+      document.getElementById("productImageFile").value = "";
+      document.getElementById("productDesc").value = product.desc || "";
+      toast("يمكنك تعديل المنتج الآن");
+    }
+
+    function deleteProduct(id){
+      const product = products.find(p => p.id === id);
+      if(!product) return;
+
+      if(confirm("هل تريد حذف المنتج: " + product.name + "؟")){
+        products = products.filter(p => p.id !== id);
+        cart = cart.filter(i => i.id !== id);
+        saveAll();
+        renderProducts();
+        renderCart();
+        renderAdmin();
+        updateStats();
+        toast("تم حذف المنتج");
+      }
+    }
+
+    function resetProductForm(){
+      document.getElementById("productFormTitle").textContent = "إضافة منتج جديد";
+      document.getElementById("editProductId").value = "";
+      document.getElementById("productName").value = "";
+      document.getElementById("productPrice").value = "";
+      document.getElementById("productStock").value = "";
+      document.getElementById("productImageUrl").value = "";
+      document.getElementById("productImageFile").value = "";
+      document.getElementById("productDesc").value = "";
+      renderCategorySelect();
+    }
+
+    function escapeHtml(text){
+      return String(text || "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function escapeAttr(text){
+      return escapeHtml(text).replaceAll("`","&#096;");
+    }
+
+    loadAll();
+    renderCategories();
+    renderProducts();
+    renderCart();
+    updateStats();
+  </script>
+</body>
+</html>
